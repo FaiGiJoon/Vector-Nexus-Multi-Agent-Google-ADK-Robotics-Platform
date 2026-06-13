@@ -1,0 +1,13 @@
+services:
+  vector_nexus:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../:/app
+      - ~/.anki_vector:/root/.anki_vector
+    env_file:
+      - ../.env
+    restart: unless-stopped

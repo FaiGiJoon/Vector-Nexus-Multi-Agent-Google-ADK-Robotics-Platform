@@ -1,0 +1,8 @@
+google-adk
+fastapi
+uvicorn
+pydantic-settings
+anki_vector
+httpx
+python-dotenv
+Pillow
