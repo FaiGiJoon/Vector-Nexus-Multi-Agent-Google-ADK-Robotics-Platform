@@ -26,7 +26,7 @@ async def identify_objects_in_view() -> str:
 
 vision_agent = Agent(
     model=settings.DEFAULT_MODEL,
-    name="Vision Agent",
+    name="vision_agent",
     description="Processes visual information from Vector's camera.",
     instruction="Analyze the visual world. Scan QR codes, identify objects, and help Vector 'see'.",
     tools=[scan_qr_code, identify_objects_in_view, vector_speak, vector_take_photo]

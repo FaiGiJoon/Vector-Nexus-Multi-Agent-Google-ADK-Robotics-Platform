@@ -1,6 +1,7 @@
 import asyncio
 import logging
 import uvicorn
+import anki_vector
 from vector_nexus.config.settings import settings
 from vector_nexus.vector.robot import VectorRobot
 from vector_nexus.tools import vector_tools
@@ -29,8 +30,11 @@ async def bootstrap():
         # await robot.connect() # Commented out for local testing without real robot
         vector_tools.vector_robot = robot
         logger.info("Vector Robot initialized")
+    except (anki_vector.exceptions.VectorConnectionError,
+            anki_vector.exceptions.VectorConfigurationError) as e:
+        logger.error(f"Vector connection/configuration error: {e}")
     except Exception as e:
-        logger.warning(f"Could not connect to Vector: {e}")
+        logger.warning(f"Unexpected error during Vector initialization: {e}")
 
     # Start FastAPI server
     config = uvicorn.Config(app, host="0.0.0.0", port=8000, log_level=settings.LOG_LEVEL.lower())

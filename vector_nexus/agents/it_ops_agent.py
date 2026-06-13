@@ -30,7 +30,7 @@ async def get_ticket_statistics() -> str:
 
 it_ops_agent = Agent(
     model=settings.DEFAULT_MODEL,
-    name="IT Ops Agent",
+    name="it_ops_agent",
     description="Monitors IT systems and manages support tickets.",
     instruction="You assist with IT operations. Monitor system status and manage tickets in iTop.",
     tools=[list_open_tickets, create_itop_ticket, get_ticket_statistics]

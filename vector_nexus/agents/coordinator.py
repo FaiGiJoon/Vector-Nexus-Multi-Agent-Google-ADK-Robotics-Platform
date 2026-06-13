@@ -1,5 +1,6 @@
 from google.adk.agents.llm_agent import Agent
 from vector_nexus.config.settings import settings
+from vector_nexus.tools.base import global_registry
 from vector_nexus.tools.vector_tools import vector_speak, vector_move_forward, vector_get_battery
 
 # Import specialized agents' run functions to enable delegation
@@ -30,14 +31,21 @@ async def delegate_to_security(query: str) -> str:
     result = await security_agent.run(query)
     return result.text
 
+@global_registry.register
 async def delegate_to_vision(query: str) -> str:
     """Delegates a visual analysis task to the Vision Agent."""
     result = await vision_agent.run(query)
     return result.text
 
+# Also register other delegation functions
+global_registry.register(delegate_to_home_assistant)
+global_registry.register(delegate_to_it_ops)
+global_registry.register(delegate_to_calendar)
+global_registry.register(delegate_to_security)
+
 coordinator_agent = Agent(
     model=settings.DEFAULT_MODEL,
-    name="Coordinator Agent",
+    name="coordinator_agent",
     description="The main orchestrator for Vector Nexus. Routes intents to specialized agents.",
     instruction="""
     You are the brain of Vector, a robotic AI assistant. 
@@ -52,14 +60,5 @@ coordinator_agent = Agent(
     Otherwise, delegate to the appropriate specialized agent using the 'delegate_to_*' tools.
     Always be polite and helpful.
     """,
-    tools=[
-        vector_speak, 
-        vector_move_forward, 
-        vector_get_battery,
-        delegate_to_home_assistant,
-        delegate_to_it_ops,
-        delegate_to_calendar,
-        delegate_to_security,
-        delegate_to_vision
-    ]
+    tools=global_registry.get_tools()
 )
