@@ -38,7 +38,7 @@ async def ha_run_automation(entity_id: str) -> str:
 
 home_assistant_agent = Agent(
     model=settings.DEFAULT_MODEL,
-    name="Home Assistant Agent",
+    name="home_assistant_agent",
     description="Manages smart home devices and sensors via Home Assistant.",
     instruction="You control the smart home. Use tools to interact with devices and report sensor states.",
     tools=[ha_turn_on, ha_turn_off, ha_get_state, ha_run_automation]

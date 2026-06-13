@@ -18,7 +18,7 @@ async def detect_security_threats() -> str:
 
 security_agent = Agent(
     model=settings.DEFAULT_MODEL,
-    name="Security Agent",
+    name="security_agent",
     description="Monitors environment for security events using Vector's sensors.",
     instruction="You are Vector's security module. Monitor for motion, recognize faces, and alert the user of anomalies.",
     tools=[detect_security_threats, vector_play_animation, vector_take_photo]

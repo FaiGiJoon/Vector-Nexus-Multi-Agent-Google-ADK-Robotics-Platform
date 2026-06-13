@@ -23,7 +23,7 @@ async def get_unread_emails(user_email: str) -> str:
 
 calendar_agent = Agent(
     model=settings.DEFAULT_MODEL,
-    name="Calendar Agent",
+    name="calendar_agent",
     description="Manages schedules and reminders via Microsoft Graph.",
     instruction="You are Vector's personal assistant for scheduling. Help the user manage their calendar and email notifications.",
     tools=[get_upcoming_meetings, get_unread_emails]
